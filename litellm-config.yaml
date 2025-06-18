@@ -1,0 +1,22 @@
+
+model_list:
+  - model_name: deepseek-r1-8b
+    litellm_params:
+      model: ollama/deepseek-r1:8b
+      api_base: http://ollama:11434
+  - model_name: mistral-7b
+    litellm_params:
+      model: ollama/mistral
+      api_base: http://ollama:11434
+  # - model_name: gemini-2.5-flash
+  #   litellm_params:
+  #     model: gemini/gemini-2.5-flash
+  #     api_key: XXX # Replace with your actual Gemini API key
+
+
+
+# Optional: General LiteLLM settings
+general_settings:
+  block_robots: false
+  # detailed_debug: false
+  # Add more LiteLLM settings as needed

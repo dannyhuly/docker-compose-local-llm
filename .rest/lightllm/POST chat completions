@@ -1,0 +1,15 @@
+POST /v1/chat/completions HTTP/1.1
+Host: localhost:4000
+Content-Type: application/json
+
+{
+    "model": "deepseek-r1:8b",
+    "max_tokens": 300,
+    "messages": [
+        {
+            "role": "system",
+            "content": "Create a children's story (5 pharagrahs long) about a boy and his dog and their adventures in the nearby forest."
+        }
+    ],
+    "stream": false
+}
