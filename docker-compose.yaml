@@ -14,36 +14,34 @@ services:
     container_name: litellm
     depends_on:
       - ollama
-      - db
+      # - db
     ports:
       - "4000:4000"
     volumes:
       - ./litellm-config.yaml:/app/config.yaml
-    environment:
+    # environment:
       # Required for SSO key generation and secure storage
-      - LITELLM_MASTER_KEY=sk-prod-4e2f8c1a2b3c4d5e6f7g8h9i0j1k2l3m # Master key for LiteLLM proxy server
-      - LITELLM_SALT_KEY=sk-salt-7f8e9d0c1b2a3e4f5d6c7b8a9e0f1d2c # Set once and do not change (used for DB encryption)
-      - DATABASE_URL=postgres://litellm:password@db:5432/litellmdb # Example Postgres URL (update as needed)
+      # - LITELLM_MASTER_KEY=sk-prod-4e2f8c1a2b3c4d5e6f7g8h9i0j1k2l3m # Master key for LiteLLM proxy server
+      # - LITELLM_SALT_KEY=sk-salt-7f8e9d0c1b2a3e4f5d6c7b8a9e0f1d2c # Set once and do not change (used for DB encryption)
+      # - DATABASE_URL=postgres://db:password@db:5432/litellmdb # Example Postgres URL (update as needed)
       # Optional settings
       # - PORT=4000
-      - STORE_MODEL_IN_DB=True
+      # - STORE_MODEL_IN_DB=True
     command: ["--config", "/app/config.yaml", "--port", "4000"]
     restart: unless-stopped
-    extra_hosts:
-      - "open-webui.local-lab:127.0.0.1"
 
-  db:
-    image: postgres:15
-    container_name: db
-    environment:
-      - POSTGRES_USER=litellm
-      - POSTGRES_PASSWORD=password
-      - POSTGRES_DB=litellmdb
-    volumes:
-      - ./data/postgres:/var/lib/postgresql/data
-    ports:
-      - "5432:5432"
-    restart: unless-stopped
+  # db:
+  #   image: postgres:15
+  #   container_name: db
+  #   environment:
+  #     - POSTGRES_USER=litellm
+  #     - POSTGRES_PASSWORD=password
+  #     - POSTGRES_DB=litellmdb
+  #   volumes:
+  #     - ./data/postgres:/var/lib/postgresql/data
+  #   # ports:
+  #   #   - "5432:5432"
+  #   restart: unless-stopped
 
   open-webui:
     image: ghcr.io/open-webui/open-webui:main
@@ -51,16 +49,13 @@ services:
     depends_on:
       - litellm
     environment:
-      # - WEBUI_AUTH=False
+      - WEBUI_AUTH=False
       - DATA_DIR=/app/backend/data
-      - OLLAMA_BASE_URLS=http://litellm:4000
-      # This points WebUI to LiteLLM as the LLM aggregator
+      - OLLAMA_BASE_URLS=http://ollama:11434/
     ports:
-      - "80:8080"
+      - "8080:8080"
     volumes:
       - ./data/open-webui:/app/backend/data
-    extra_hosts:
-      - "open-webui.local-lab:127.0.0.1"
     restart: unless-stopped
 
 networks:
