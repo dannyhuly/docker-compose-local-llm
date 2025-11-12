@@ -30,19 +30,6 @@ services:
     command: ["--config", "/app/config.yaml", "--port", "4000"]
     restart: unless-stopped
 
-  # db:
-  #   image: postgres:15
-  #   container_name: db
-  #   environment:
-  #     - POSTGRES_USER=litellm
-  #     - POSTGRES_PASSWORD=password
-  #     - POSTGRES_DB=litellmdb
-  #   volumes:
-  #     - ./data/postgres:/var/lib/postgresql/data
-  #   # ports:
-  #   #   - "5432:5432"
-  #   restart: unless-stopped
-
   open-webui:
     image: ghcr.io/open-webui/open-webui:main
     container_name: open-webui

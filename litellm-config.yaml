@@ -1,5 +1,5 @@
-
 model_list:
+  # ollama as LLM Provider (download local models: `docker compose exec ollama ollama pull <MODEL_NAME>`)
   - model_name: deepseek-r1-8b
     litellm_params:
       model: ollama/deepseek-r1:8b
@@ -8,15 +8,22 @@ model_list:
     litellm_params:
       model: ollama/mistral
       api_base: http://ollama:11434
-  # - model_name: gemini-2.5-flash
-  #   litellm_params:
-  #     model: gemini/gemini-2.5-flash
-  #     api_key: XXX # Replace with your actual Gemini API key
 
-
+  # gemini as LLM provider (create key: https://aistudio.google.com/api-keys)
+  - model_name: gemini-2.5-flash
+    litellm_params:
+      model: gemini/gemini-2.5-flash
+      api_key: THIS_IS_A_SECRET
+  - model_name: gemini-2.5-pro
+    litellm_params:
+      model: gemini/gemini-2.5-pro
+      api_key: THIS_IS_A_SECRET
 
 # Optional: General LiteLLM settings
 general_settings:
   block_robots: false
   # detailed_debug: false
   # Add more LiteLLM settings as needed
+
+litellm_settings:
+  ssl_verify: false
